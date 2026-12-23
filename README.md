@@ -4,24 +4,20 @@
 
 ## [Read the documentation →](https://sparse-count-pca.readthedocs.io/en/latest/)
 
-Single-cell transcriptomics data reaches the user as a large, very sparse
-matrix of integer counts. Many normalization methods assign nonzero values to
-observed zeros, making the transformed matrix dense and potentially increasing
-entry storage by an order of magnitude or more.
+`sparse-count-pca` is a Python package for PCA and correspondence analysis
+of sparse count matrices. It computes PCA of Pearson residuals, deviance
+residuals, and other count transforms without storing the full dense matrix.
+For single-cell and spatial transcriptomics workflows, it writes
+Scanpy-compatible results to AnnData.
 
-Most workflows do not need every normalized entry at once, because their
-primary consumer is PCA. `sparse-count-pca` represents supported count
-transforms exactly as a sparse matrix plus a small low-rank term. This
-factorization provides efficient matrix-vector and matrix-matrix products
-without materializing the full transformed matrix. The package uses those
-products to compute PCA of the column-centered transform through SciPy's
-`LinearOperator` interface and truncated SVD.
+Many normalization methods turn zero counts into nonzero values, making a
+sparse matrix dense. `sparse-count-pca` represents supported transforms exactly
+as a sparse matrix plus a low-rank term. PCA operates directly on this
+representation.
 
-The implementation is pure Python and is tested against independent
-dense-matrix implementations and pinned external reference outputs. It covers
-PCA of GLM model residuals, size-factor-normalized log1p counts, shifted
-centered log-ratio (CLR) coordinates, classical correspondence analysis, and
-several more experimental options.
+Other supported transforms include shifted centered log-ratio (CLR) and
+size-factor normalization followed by `log1p`. The implementation is tested
+against independent dense calculations and pinned external reference outputs.
 
 ## Installation
 

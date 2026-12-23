@@ -1,5 +1,8 @@
 site_name: sparse-count-pca
-site_description: PCA and correspondence analysis of sparse count data
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+site_description: >-
+  Compute PCA and correspondence analysis of sparse count data in Python
+  without storing a dense transformed matrix.
 repo_url: https://github.com/jgarthur/sparse_count_pca
 repo_name: jgarthur/sparse_count_pca
 
@@ -79,7 +82,7 @@ nav:
       - Residual PCA: guides/residual-pca.md
       - Normalized log1p: guides/log1p-normalization.md
       - Shifted CLR: guides/shifted-clr.md
-      - Normalized values and transform reuse: guides/transform-reuse.md
+      - Normalized values and HVGs: guides/transform-reuse.md
       - Correspondence analysis: guides/correspondence-analysis.md
       - AnnData workflows: guides/anndata-workflows.md
   - Concepts:

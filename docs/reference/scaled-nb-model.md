@@ -1,4 +1,11 @@
-# The scaled-NB null model
+---
+title: Scaled negative binomial residuals and sequencing depth
+description: >-
+  Learn how scaling overdispersion with cell depth affects the fitted mean
+  and variance, and how this model differs from Scanpy's shared theta model.
+---
+
+# Scaled and conventional negative binomial models for residuals
 
 `model="scaled_nb"` fits a negative-binomial null whose overdispersion scales
 inversely with observation depth. This page defines that model, shows that its
