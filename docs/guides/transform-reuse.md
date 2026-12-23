@@ -1,4 +1,11 @@
-# Normalized values and transform reuse
+---
+title: Highly variable gene selection by Pearson residual variance
+description: >-
+  Rank genes by Pearson residual variance without forming a dense matrix.
+  Reuse the fitted normalization to plot gene values and run PCA on gene subsets.
+---
+
+# Inspect normalized counts and select highly variable genes
 
 The full matrix of normalized values is not stored, by design. Use `transform`
 to fit the normalization once. The fitted object can then materialize the

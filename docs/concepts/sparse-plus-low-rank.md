@@ -1,4 +1,11 @@
-# Sparse plus low rank
+---
+title: Sparse-plus-low-rank matrices for single-cell PCA
+description: >-
+  See how a low-rank term represents normalized zeros and how a SciPy
+  LinearOperator computes matrix products for PCA without a dense matrix.
+---
+
+# How sparse-plus-low-rank matrices make implicit PCA possible
 
 ## Why a sparse input can produce a dense transform
 

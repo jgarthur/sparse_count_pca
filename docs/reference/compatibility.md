@@ -1,4 +1,11 @@
-# Compatibility and related methods
+---
+title: Compatibility with Scanpy, SCTransform, and related methods
+description: >-
+  Compare Scanpy and sparse-count-pca functions, Pearson residual models,
+  clipping defaults, and PCA outputs. Check when results agree with SCTransform.
+---
+
+# Compatibility with Scanpy, SCTransform, and related methods
 
 This page separates controlled equalities from broad similarities. Unless a
 condition is stated explicitly, related methods should not be described as

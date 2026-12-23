@@ -1,25 +1,27 @@
-# PCA and correspondence analysis of sparse counts without dense matrices
+---
+title: Memory-efficient normalization and PCA of sparse count data
+description: >-
+  Analyze sparse count matrices in Python with implicit normalization,
+  PCA, and correspondence analysis. Work directly with matrices or AnnData.
+---
 
-!!! info "1.0.0 release: residual clipping has changed"
+# Memory-efficient normalization and PCA of sparse count data
 
-    If you used residual normalization in `1.0.0rc1`, residuals now clip
-    symmetrically by default at `clip="seurat"` (`sqrt(n_obs / 30)`). Pass
-    `clip=None` to restore the previous unclipped behavior. See the
-    [changelog](changelog.md) and [clipping guide](concepts/clipping-and-precision.md)
-    for the available thresholds.
+`sparse-count-pca` is a Python package for PCA and correspondence analysis
+of sparse count matrices. It computes PCA of Pearson residuals, deviance
+residuals, and other count transforms without storing the full dense matrix.
+For single-cell and spatial transcriptomics workflows, it writes
+Scanpy-compatible results to AnnData.
 
-`sparse-count-pca` computes PCA and correspondence analysis directly from
-sparse count matrices, avoiding the dense normalized or residual matrices these
-analyses would ordinarily require.
-
-The package is designed primarily for sparse single-cell and
-spatial transcriptomics counts stored in AnnData, but also provides a matrix
-interface for general tables of counts.
+Many normalization methods turn zero counts into nonzero values, making a
+sparse matrix dense. `sparse-count-pca` represents supported transforms exactly
+as a [sparse matrix plus a low-rank term](concepts/sparse-plus-low-rank.md).
+PCA operates directly on this representation.
 
 ## Minimal example
 
-The primary interface writes Scanpy-compatible PCA results to an existing
-`AnnData` object:
+This example runs Pearson residual PCA on raw counts stored in
+`adata.layers["counts"]`.
 
 ```python
 import sparse_count_pca as scp
@@ -35,9 +37,12 @@ scp.residual_pca(
 
 Scores are written to `adata.obsm["X_pca"]`, component vectors to
 `adata.varm["PCs"]`, and variance statistics and parameters to
-`adata.uns["pca"]`. The full matrix of normalized values is not stored, by
-design. For plotting those values and other uses, see
-[normalized values and transform reuse](guides/transform-reuse.md).
+`adata.uns["pca"]`. The raw counts are preserved.
+
+By default, `residual_pca` uses a Poisson model and
+[clips residuals](concepts/clipping-and-precision.md) at `±sqrt(n_obs / 30)`.
+Scanpy's Pearson residual PCA defaults to a negative binomial model with
+`theta=100` and clips at `±sqrt(n_obs)`.
 
 [Install and run a complete example](getting-started.md)
 
@@ -46,6 +51,8 @@ design. For plotting those values and other uses, see
 - **I already use Scanpy preprocessing.** See
   [coming from Scanpy](reference/compatibility.md#coming-from-scanpy) for what
   each call maps to and where the models differ.
+- **I have a count matrix outside AnnData.** Use the
+  [matrix API](reference/api/matrix.md) for PCA or correspondence analysis.
 - **I want to compare the transforms.** The [transform catalog](transforms.md)
   records each one's formula, provenance, validation status, and exact
   interface names, and notes the distinctions that affect interpretation. It
@@ -57,20 +64,10 @@ design. For plotting those values and other uses, see
   [correspondence analysis](guides/correspondence-analysis.md);
   [AnnData workflows](guides/anndata-workflows.md) covers count sources,
   variable selection, and output keys.
-- **I want to plot or inspect normalized values, or reuse one normalization
-  with several PCA masks.** Use the
-  [normalized values and transform reuse guide](guides/transform-reuse.md).
-
-## Core idea
-
-Many count transformations assign nonzero values to entries that were zero in
-the observed matrix, so the transformed matrix is dense even when the input is
-sparse. For the supported methods, those normalized zero entries factor into a
-small low-rank term, leaving a sparse correction plus a low-rank baseline.
-Column centering adds one more rank-one term, and SciPy's truncated SVD
-decomposes the result without allocating every entry.
-
-[Read the sparse-plus-low-rank explanation](concepts/sparse-plus-low-rank.md)
+- **I want to plot normalized values or select highly variable genes.**
+  Learn how to [inspect individual genes](guides/transform-reuse.md#plot-normalized-gene-values)
+  or [rank genes by variance](guides/transform-reuse.md#rank-genes-by-variance)
+  without storing the full normalized matrix.
 
 ## Citing sparse-count-pca
 

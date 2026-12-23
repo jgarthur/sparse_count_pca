@@ -1,3 +1,10 @@
+---
+title: Install sparse-count-pca and run Pearson residual PCA
+description: >-
+  Install sparse-count-pca on Python 3.11 or newer, run a complete AnnData
+  example, and use the PCA scores for neighbors and UMAP in Scanpy.
+---
+
 # Getting started
 
 ## Installation

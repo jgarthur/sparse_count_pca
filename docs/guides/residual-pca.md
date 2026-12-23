@@ -1,4 +1,11 @@
-# Residual PCA
+---
+title: Pearson and deviance residual PCA on sparse counts
+description: >-
+  Run residual PCA on raw counts in AnnData or a sparse matrix. Choose a
+  count model, set residual clipping, and select genes for PCA.
+---
+
+# Pearson and deviance residual PCA without dense matrices
 
 Residual PCA compares observed counts with an expected count model, represents
 the resulting Pearson or deviance residual matrix implicitly, centers its
